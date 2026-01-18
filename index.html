@@ -1,0 +1,632 @@
+<html>
+<head>
+    <link rel="icon" href="resources/img/logo-icon.png" type="image/png">
+    <title>TraSys by CodeMaster</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style/indexstyle_forpc.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body onload="notifyUser('Welcome to the new version of TraSys!', 'info'), fetchPortfolio(),check_auto_login()">
+    <div id="notification_area"></div>
+    <div class="topbar">
+        <p id="tab_name_inhead">TraSys</p>
+        <input type="text" id="top_search" data-searchIn="11" placeholder="Search..." oninput="searchContent(this)">
+        <div class="account_info" id="account_info">
+            <i class="fas fa-user-circle"></i>
+            <span id="username">Login</span>
+        </div>
+    </div>
+    <div id="sidebar_hider">
+        Sidebar will be enabled after login.
+    </div>
+    <div class="sidebar">
+        <div class="logo">
+            <img src="resources/img/black-long-logo - Copy.png" alt="Logo">
+        </div>
+        <div id="sidebar_ul">
+            <ul>
+                <li onclick="toggleSubmenu('dashboard_submenu')">
+                    <i class="fas fa-chart-line"></i>
+                    <font style="font-size: 20px;">Dashboard</font>  
+                    <i class="fas fa-caret-down" style="float:right;"></i>
+                </li>
+                <ul id="dashboard_submenu" class="submenu hidden">
+                    <li onclick="openMenu(11, event)">Portfolio</li>
+                    <li onclick="openMenu(12, event)">PNL</li>
+                </ul>
+            </ul>
+            <ul>
+                <li onclick="toggleSubmenu('trades_submenu')">
+                    <i class="fas fa-exchange-alt"></i>
+                    <font style="font-size: 20px;">Trade</font>  
+                    <i class="fas fa-caret-down" style="float:right;"></i>
+                </li>
+                <ul id="trades_submenu" class="submenu hidden">
+                    <li onclick="openMenu(21, event)">New Trade</li>
+                    <li onclick="openMenu(22, event)">Alter Trade</li>
+                    <li onclick="openMenu(23, event)">Trade List</li>
+                    <li onclick="openMenu(24, event)">Delete Trade</li>
+                </ul>
+            </ul>
+            <ul>
+                <li onclick="toggleSubmenu('stocks_submenu')">
+                    <i class="fas fa-chart-area"></i>
+                    <font style="font-size: 20px;">Stocks</font>
+                    <i class="fas fa-caret-down" style="float:right;"></i>
+                </li>
+                <ul id="stocks_submenu" class="submenu hidden">
+                    <li onclick="openMenu(31, event)">Create Stock</li>
+                    <li onclick="openMenu(32, event)">Alter Stock</li>
+                    <li onclick="openMenu(33, event)">Delete Stock</li>
+                    <li onclick="openMenu(34, event)">Stock List</li>
+                    
+                </ul>
+            </ul>
+            <ul>
+                <li onclick="toggleSubmenu('fd_submenu')">
+                    <i class="fas fa-chart-area"></i>
+                    <font style="font-size: 20px;">Fixed Deposits</font>
+                    <i class="fas fa-caret-down" style="float:right;"></i>
+                </li>
+                <ul id="fd_submenu" class="submenu hidden">
+                    <li onclick="openMenu(51, event)">Add FD</li>
+                    <li onclick="openMenu(52, event)">Alter FD</li>
+                    <li onclick="openMenu(53, event)">FD List</li>
+                    <li onclick="openMenu(54, event)">Close FD</li>
+                </ul>
+            </ul>
+            <ul>
+                <li onclick="toggleSubmenu('banks_submenu')">
+                    <i class="fas fa-university"></i>
+                    <font style="font-size: 20px;">Banks</font>  
+                    <i class="fas fa-caret-down" style="float:right;"></i>
+                </li>
+                <ul id="banks_submenu" class="submenu hidden">
+                    <li onclick="openMenu(61, event)">Add Bank</li>
+                    <li onclick="openMenu(62, event)">Bank List</li>
+                    <li onclick="openMenu(63, event)">Delete Bank</li>
+                    
+                </ul>
+            </ul>
+            <ul>
+                <li onclick="toggleSubmenu('accounts_submenu')">
+                    <i class="fas fa-users"></i>
+                    <font style="font-size: 20px;">Accounts</font>  
+                    <i class="fas fa-caret-down" style="float:right;"></i>
+                </li>
+                <ul id="accounts_submenu" class="submenu hidden">
+                    <li onclick="openMenu(41, event)">Accounts List</li>
+                    <li onclick="openMenu(42, event)">Add Account</li>
+                    <li onclick="openMenu(43, event)">Alter Account</li>
+                    <li onclick="openMenu(44, event)">Delete Account</li>
+                </ul>
+            </ul>
+            <ul>
+                <li onclick="toggleSubmenu('customers_submenu')">
+                    <i class="fas fa-users"></i>
+                    <font style="font-size: 20px;">Customers</font>  
+                    <i class="fas fa-caret-down" style="float:right;"></i>
+                </li>
+                <ul id="customers_submenu" class="submenu hidden">
+                    <li onclick="openMenu(71, event)">Customers List</li>
+                    <li onclick="openMenu(72, event)">Add Customer</li>
+                    <li onclick="openMenu(73, event)">Alter Customer</li>
+                    <li onclick="openMenu(74, event)">Delete Customer</li>
+                </ul>
+            </ul>
+        </div>
+        
+        <button class="default_btn" id="logout_btn" onclick="logout()">Logout</button>
+    </div>
+    <div class="content" id="content0">
+        <div class="widget" id="login_widget">
+            <div class="login_widget_subdiv">
+                <h3>Admin Login</h3>
+                <input type="text" id="login_username" placeholder="Customer ID" required>
+                <input type="number" id="login_mpin" placeholder="MPIN" required>
+                <button class="default_btn" id="login_btn" onclick="loginAttempt()">Login</button>
+            </div>
+            <div class="login_widget_subdiv" id="disclaimer">
+                <h2>Welcome to Safe & Secure Trading Database!</h2>
+                <p>We are committed to providing you with a safe and secure trading experience. Please ensure that you keep your login credentials confidential and do not share them with anyone.</p>
+                <p>For any assistance, please contact our support team.</p>
+            </div>
+            
+        </div>
+    </div>
+    <div class="content" id="content11">
+        <div class="widget portfolio_summary">
+            <div class="portfolio-summary-data">
+                <label for="unrealised_gain_loss">Unrealised Gain/Loss</label>
+                <input type="text" name="unrealised_gain_loss" id="unrealised_gain_loss" value="₹ 10,00,000" readonly>
+            </div>
+            <div class="portfolio-summary-data">
+                <label for="valuation">Current Valuation</label>
+                <input type="text" name="valuation" id="valuation" value="₹ 10,00,000" readonly>
+            </div>
+            <div class="portfolio-summary-data">
+                <label for="total-inv">Total Investment</label>
+                <input type="text" name="total-inv" id="total_inv" value="₹ 10,00,000" readonly>
+            </div>
+        </div>
+        <div class="portfolio widget" id="portfolio_widget">
+            <div class="sub_div">
+                <h2>Portfolio Overview</h2>
+                <button class="default_btn" id="export_portfolio_btn" onclick="tableToPDF('portfolio_table', 'Portfolio Overview')">Export Portfolio</button>
+            </div>
+            <table id="portfolio_table" class="default_table">
+                <thead>
+                    <tr>
+                        <th>SID</th>
+                        <th>Symbol</th>
+                        <th>Account</th>
+                        <th>Qty</th>
+                        <th>Rate</th>
+                        <th>B Value</th> <!-- Buy Value -->
+                        <th>C Value</th> <!-- Current Value -->
+
+                    </tr>
+                </thead>
+                <tbody id="portfolio_body">
+                    <!-- Portfolio data will be dynamically inserted here -->
+                </tbody>
+            </table>
+            
+        </div>
+    </div>
+    <div class="content" id="content21">
+        <div class="new_trade_form  default_form_structure widget">
+            <h2>New Trade</h2>
+            <form>
+                <div class="form-group w25">
+                    <label for="tradeType">Trade Type:</label>
+                    <select id="tradeType" name="tradeType">
+                        <option value="B">Buy</option>
+                        <option value="S">Sell</option>
+                    </select>
+                </div>
+
+                <div class="form-group w10">
+                    <label for="tradeDate">Trade Date:</label>
+                    <input type="date" id="tradeDate" name="tradeDate" required>
+                </div>
+
+                <div class="form-group w25">
+                    <label for="trade_account">Trade Account:</label>
+                    <input id="trade_account" name="trade_account" type="text" placeholder="Start typing account name..." oninput="filterAccounts()" autocomplete="off">
+                    <div id="accountSuggestions" class="suggestions-box"></div>
+                </div>
+
+                <div class="form-group w25">
+                    <label for="trade_no">Trade Number:</label>
+                    <input type="text" class="no_focus_fields" id="trade_no" name="trade_no" required readonly>
+                </div>
+
+                <div class="form-group w25">
+                    <label for="stockSymbol">Stock Symbol:</label>
+                    <input type="text" id="stockSymbol" name="stockSymbol" required oninput="filterStocks()" autocomplete="off">
+                    <div id="stocksSuggestions" class="suggestions-box"></div>
+                </div>
+
+                <div class="form-group w10">
+                    <label for="stock_id">Stock ID:</label>
+                    <input type="text" class="no_focus_fields" id="stock_id" name="stock_id" required readonly>
+                </div>
+
+                <div class="form-group w25">
+                    <label for="quantity">Quantity:</label>
+                    <input type="number" id="quantity_new_trade" name="quantity" required oninput="calculateNetAmount()" step="1" min="1">
+                </div>
+
+                <div class="form-group w25">
+                    <label for="rate">Rate:</label>
+                    <input type="number" id="rate_new_trade" name="rate" step="0.01" required oninput="calculateNetAmount()" min="0">
+                </div>
+
+                <div class="form-group w25">
+                    <label for="amount">Amount:</label>
+                    <input type="number" class="no_focus_fields" id="amount_new_trade" name="amount" step="0.01" required>
+                </div>
+
+                <div class="form-group w25">
+                    <label for="brokerage">Brokerage:</label>
+                    <input type="number" id="brokerage" name="brokerage" step="0.01" oninput="calculateNetAmount()" required>
+                </div>
+
+                <div class="form-group w25">
+                    <label for="net_amount">Net Amount:</label>
+                    <input type="number" id="net_amount_new_trade" name="net_amount" step="0.01" required readonly>
+                </div>
+
+                <div class="form-group w25">
+                    <label for="comment">Comment:</label>
+                    <input type="text" id="comment_new_trade" name="comment" step="0.01">
+                </div>
+            </form>
+            <br>
+            <button type="submit" class="default_btn" id="new_trade_submit_btn" onclick="submitNewTrade()">Submit Trade</button>
+        </div>
+    </div>
+    <div class="content" id="content22">
+        <div class="alter_trade_form default_form_structure widget">
+            <div class="sub_div">
+                <h2>Alter Trade</h2>
+            </div>
+            <form>
+                <div class="form-group w25">
+                    <label for="trade_id">Trade ID:</label>
+                    <input type="text" id="trade_id_for_alt" name="trade_id" placeholder="Enter Trade ID to alter" required>
+                </div>
+                <div class="form-group w25">
+                    <label for="fetch_trade_for_alt_btn">Fetch Trade</label>
+                    <button name="fetch_trade_for_alt_btn" class="default_btn" id="fetch_trade_for_alt_btn" onclick="fetchTradeForAltDetails(event)">Fetch Trade Details</button>
+                </div>
+            </form>
+        </div>
+        <div class="alter_trade_details_form default_form_structure widget hidden" id="alter_trade_details_form">
+
+        </div>
+
+    </div>
+    <div class="content" id="content23">
+        <div class="sort_data_form default_form_structure widget">
+            <h2>Sort Trade List</h2>
+            <form>
+                <div class="form-group w25">
+                    <label for="trade_list_sort_by_type">Type</label>
+                    <select id="trade_list_sort_by_type" name="trade_list_sort_by_type" onchange="sortTradeList()">
+                        <option value="all">All</option>
+                        <option value="B">Buy</option>
+                        <option value="S">Sell</option>
+                    </select>
+                </div>
+                <div class="form-group w25">
+                    <label for="trade_list_sort_by_date">Date</label>
+                    <select id="trade_list_sort_by_date" name="trade_list_sort_by_date" onchange="sortTradeList()">
+                        <option value="all">All</option>
+                        <option value="2025-26">FY 2025 - 26</option>
+                        <option value="2024-25">FY 2024 - 25</option>
+                        <option value="2023-24">FY 2023 - 24</option>
+                        <option value="2022-23">FY 2022 - 23</option>
+                        <option value="2021-22">FY 2021 - 22</option>
+                    </select>
+                </div>
+                <div class="form-group w25">
+                    <label for="trade_list_sort_by_trade_no">Trade No</label>
+                    <input type="text" id="trade_list_sort_by_trade_no" name="trade_list_sort_by_trade_no" placeholder="Enter Trade No" onchange="sortTradeList()">
+                </div>
+                <div class="form-group w25">
+                    <label for="trade_list_sort_by_stock_id">Stock ID</label>
+                    <input type="text" id="trade_list_sort_by_stock_id" name="trade_list_sort_by_stock_id" placeholder="Enter Stock ID" onchange="sortTradeList()">
+                </div>
+            </form>
+                    
+        </div>
+        <div class="trade_list widget" id="trade_list">
+            <div class="sub_div">
+                <h2>Trade List</h2>
+                <button class="default_btn" id="export_trade_list_btn" onclick="tableToPDF('trade_list_table', 'Trade List')">Export Trade List</button>
+            </div>
+            <table id="trade_list_table" class="default_table">
+                <thead>
+                    <tr>
+                        <th>TID</th>
+                        <th>Type</th>
+                        <th>Date</th>
+                        <th>Account</th>
+                        <th>Symbol [SID]</th>
+                        <th class="number_in_table">QTY</th>
+                        <th class="number_in_table">Rate</th>
+                        <th class="number_in_table">Amount</th>
+                        <th class="number_in_table">Brok</th>
+                        <th class="number_in_table">N. Amt</th>
+                        <th>Comment</th>
+                    </tr>
+                </thead>
+                <tbody id="trade_list_body">
+                    <!-- Trade data will be dynamically inserted here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="content" id="content24">
+        <div class="delete_trade_form default_form_structure widget" id="delete_trade_subdiv">
+            <h2>Delete Trade</h2>
+            <form>
+                <div class="form-group w25">
+                    <label for="trade_id">Trade ID:</label>
+                    <input type="text" id="trade_id_for_del" name="trade_id" placeholder="Enter Trade ID to Deletion" required>
+                </div>
+                <div class="form-group w25">
+                    <label for="fetch_trade_for_del_btn">Fetch Trade</label>
+                    <button name="fetch_trade_for_del_btn" class="default_btn" id="fetch_trade_for_del_btn" onclick="fetchTradeForDelDetails(event)">Fetch Trade Details</button>
+                </div>
+            </form>
+        </div>
+        <div class="widget" id="delete_trade_subdiv_table">
+
+        </div>
+    </div>
+    <div class="content" id="content31">
+        <div class="new_stock_form default_form_structure widget">
+            <h2>New Stock</h2>
+            <form>
+                <div class="form-group w50">
+                    <label for="stock_name">Stock Name:</label>
+                    <input type="text" id="stock_name" name="stock_name" required>
+                </div>
+
+                <div class="form-group w25">
+                    <label for="symbol">Symbol:</label>
+                    <input type="text" id="symbol" name="symbol" required>
+                </div>
+
+                <div class="form-group w25">
+                    <label>Exchange:</label><br>
+                    <div class="radio-group">
+                        <label><input type="radio" name="exchange" value="NSE" required> NSE</label>
+                        <label><input type="radio" name="exchange" value="BSE"> BSE</label>
+                    </div>
+                </div>
+
+                <div class="form-group w25">
+                    <label for="face_value">Face Value:</label>
+                    <input type="number" id="face_value" name="face_value" step="0.01" required>
+                </div>
+
+                <div class="form-group w25">
+                    <label>Instrument Type:</label><br>
+                    <div class="radio-group">
+                        <label><input type="radio" name="instrument_type" value="EQ" required> EQ</label>
+                        <label><input type="radio" name="instrument_type" value="MF"> MF</label>
+                        <label><input type="radio" name="instrument_type" value="GB"> GB</label>
+                        <label><input type="radio" name="instrument_type" value="FnO"> FnO</label>
+                    </div>
+                </div>
+            </form>
+            <br>
+            <button type="button" id="new_stock_submit_btn" onclick="submitNewStock()" class="default_btn">Submit Stock</button>
+        </div>
+    </div>
+    <div class="content" id="content32">
+        <div class="alter_stock_form default_form_structure widget">
+            <div class="sub_div">
+                <h2>Alter Stock</h2>
+            </div>
+            <form>
+                <div class="form-group w25">
+                    <label for="stock_id">Stock ID:</label>
+                    <input type="text" id="stock_id_for_alt" name="stock_id" placeholder="Enter Stock ID to alter" required>
+                </div>
+                <div class="form-group w25">
+                    <label for="fetch_stock_for_alt_btn">Fetch Stock</label>
+                    <button name="fetch_stock_for_alt_btn" class="default_btn" id="fetch_stock_for_alt_btn" onclick="fetchstockForAltDetails(event)">Fetch stock Details</button>
+                </div>
+            </form>
+        </div>
+        <div class="alter_stock_details_form default_form_structure widget hidden" id="alter_stock_details_form">
+
+        </div>
+
+    </div>
+    <div class="content" id="content33">
+        <div class="delete_stock_form default_form_structure widget">
+            <h2>Delete Stock</h2>
+        </div>
+    </div>
+    <div class="content" id="content34">
+        <div class="stock_list widget" id="stock_list">
+            <div class="sub_div">
+                <h2>Stock List</h2>
+                <button class="default_btn" id="export_stock_list_btn" onclick="tableToPDF('stock_list_table', 'Stock List')">Export Stock List</button>
+            </div>
+            
+            <table id="stock_list_table" class="default_table">
+                <thead>
+                    <tr>
+                        <th>SID</th>
+                        <th>Name</th>
+                        <th>Symbol</th>
+                        <th>Exchange</th>
+                        <th>FaVa</th>
+                        <th>Type</th>
+                        <th>Updated</th>
+                    </tr>
+                </thead>
+                <tbody id="stock_list_body">
+                    <!-- Stock data will be dynamically inserted here -->
+                </tbody>
+            </table>
+        </div>  
+
+
+    </div>
+    <div class="content" id="content41">
+        <div class="accounts widget" id="accounts_list_widget">
+            <div class="sub_div">
+                <h2>Accounts List</h2>
+                <button class="default_btn" id="export_accounts_btn" onclick="tableToPDF('accounts_table', 'Accounts')">Export Accounts</button>
+            </div>
+            <table id="accounts_table" class="default_table">
+                <tbody id="bank_list_body">
+                    <tr>
+                        <td colspan="2">Cust ID</td>
+                        <td colspan="3">NAME</td>
+                        <td colspan="1">Mobile</td>
+                        <td colspan="1">Export</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">Bank Name</td>
+                        <td colspan="3">IFSC</td>
+                        <td colspan="1">A/c</td>
+                    </tr>
+                    <tr>
+                        <td colspan="1">City State</td>
+                        <td colspan="2">Address</td>
+                    </tr>
+                    
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="content" id="content51">
+        <div class="widget" id="">
+            <h2>Add FD</h2>
+        </div>
+    </div>
+    <div class="content" id="content61">
+        <div class="widget" id="">
+            <h2>Add Bank</h2>
+            <br>
+            <div style="width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <input type="text" id="Bank_ifsc_for_search_new_bank_form" placeholder="Search Bank by IFSC" style="width: 70%; padding: 10px; border-radius: 5px;">
+                <button class="default_btn" id="search_bank_new_bank_form" onclick="searchBankNewBankForm()" style="width: 20%;">Search</button>
+            </div>
+        </div>
+        <div class="new_account_form default_form_structure widget" id="new_bank_form">
+            <form>
+                <div class="form-group w50">
+                    <label for="bank_name_new_bank_form">Bank Name:</label>
+                    <input type="text" id="bank_name_new_bank_form" name="bank_name_new_bank_form" required readonly>
+                </div>
+
+                <div class="form-group w50">
+                    <label for="branch_name_new_bank_form">Branch Name:</label>
+                    <input type="text" id="branch_name_new_bank_form" name="branch_name_new_bank_form" required readonly>
+                </div>
+
+                <div class="form-group w25">
+                    <label for="bank_symbol_new_bank_form">Bank Symbol:</label>
+                    <input type="text" id="bank_symbol_new_bank_form" name="bank_symbol_new_bank_form" required readonly>
+                </div>
+
+                <div class="form-group w25">
+                    <label for="district_new_bank_form">District:</label>
+                    <input type="text" id="district_new_bank_form" name="district_new_bank_form" required readonly>
+                </div>
+
+                <div class="form-group w25">
+                    <label for="center_code_new_bank_form">Center Code:</label>
+                    <input type="text" id="center_code_new_bank_form" name="center_code_new_bank_form" required readonly>
+                </div>
+
+                <div class="form-group w25">
+                    <label for="state_new_bank_form">State:</label>
+                    <input type="text" id="state_new_bank_form" name="state_new_bank_form" required readonly>
+                </div>
+
+                <div class="form-group w25">
+                    <label for="city_new_bank_form">City:</label>
+                    <input type="text" id="city_new_bank_form" name="city_new_bank_form" required readonly>
+                </div>
+                
+                <div class="form-group w25">
+                    <label for="branch_mob_new_bank_form">Branch Mobile:</label>
+                    <input type="text" id="branch_mob_new_bank_form" name="branch_mob_new_bank_form" required>
+                </div>
+
+                <div class="form-group w100">
+                    <label for="bank_address_new_bank_form">Bank Address:</label>
+                    <input type="text" id="bank_address_new_bank_form" name="bank_address_new_bank_form" required readonly>
+                </div>
+
+                
+            </form>
+            <br>
+            <button type="submit" class="default_btn" id="new_bank_submit_btn" onclick="submitNewBank()">Submit Bank</button>
+        </div>
+    </div>
+    <div class="content" id="content62">
+        <div class="widget" id="bank_list_widget">
+            <h2>Banks to Deal With</h2>
+            <table id="bank_single_data_table" class="default_table">
+                <tbody id="bank_list_body">
+                    <tr>
+                        <td colspan="1">BID</td>
+                        <td colspan="1">BID</td>
+                        <td colspan="3">NAME</td>
+                        <td colspan="1">SYMBOL</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">IFSC</td>
+                        <td colspan="3">BRANCH NAME</td>
+                        <td colspan="1">City</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">District</td>
+                        <td colspan="2">Centre</td>
+                        <td colspan="2">State</td>
+                    </tr>
+                    <tr>
+                        <td colspan="4">Address</td>
+                        <td colspan="2">Mob</td>
+                    </tr>
+                    
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="content" id="content63">
+        <div class="delete_bank_form default_form_structure widget" id="delete_bank_subdiv">
+            <h2>Delete Bank</h2>
+            <form>
+                <div class="form-group w25">
+                    <label for="bank_id">Bank ID:</label>
+                    <input type="text" id="bank_id_for_del" name="bank_id" placeholder="Enter bank ID to Deletion" required>
+                </div>
+                <div class="form-group w25">
+                    <label for="fetch_bank_for_del_btn">Fetch bank</label>
+                    <button name="fetch_bank_for_del_btn" class="default_btn" id="fetch_bank_for_del_btn" onclick="fetchbankForDelDetails(event)">Fetch Bank Details</button>
+                </div>
+            </form>
+        </div>
+        <div class="widget" id="delete_bank_subdiv_table">
+
+        </div>
+    </div>
+    <div class="content" id="content71">
+        <div class="customer_list widget" id="customer_list">
+            <div class="sub_div">
+                <h2>Customer List</h2>
+                <button class="default_btn" id="export_customer_list_btn" onclick="tableToPDF('customer_list_table', 'Customer List')">Export Customer List</button>
+            </div>
+            
+            <table id="customer_list_table" class="default_table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>DOB</th>
+                        <th>PAN</th>
+                        <th>ADHAAR</th>
+                        <th>MOB</th>
+                        <th>EMAIL</th>
+                    </tr>
+                </thead>
+                <tbody id="customer_list_body">
+                    <!-- Customer data will be dynamically inserted here -->
+                </tbody>
+            </table>
+        </div>  
+    </div>
+    <script src="backend/login.js"></script>
+    <script src="backend/sidebar.js"></script>
+    <script src="backend/search.js"></script>
+    <script src="backend/script.js"></script>
+    <script src="backend/notification.js"></script>
+    <script src="backend/tradeList.js"></script>
+    <script src="backend/stockList.js"></script>
+    <script src="backend/customerList.js"></script>
+    <script src="backend/portfolio.js"></script>
+    <script src="backend/bank_list.js"></script>
+    <script src="backend/stock_current_data.js"></script>
+    <script src="backend/accountsList.js"></script>
+    <script src="backend/accountToJPG.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <script>refreshAccountsList()</script>
+</body>
+</html>
